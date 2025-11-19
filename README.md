@@ -125,8 +125,15 @@ ts-node seed.ts
 
 Once you have completed all the steps, you should be able to save new candidates, both via web and via API, view them in the database, and retrieve them using GET by ID.
 
+## API Endpoints
+
+### Candidates
+
+#### Create a candidate
 ```
 POST http://localhost:3010/candidates
+Content-Type: application/json
+
 {
     "firstName": "Albert",
     "lastName": "Saelices",
@@ -156,6 +163,74 @@ POST http://localhost:3010/candidates
     }
 }
 ```
+
+#### Get a candidate by ID
+```
+GET http://localhost:3010/candidates/:id
+```
+
+#### Update candidate stage (Kanban)
+```
+PUT http://localhost:3010/candidates/:id/stage
+Content-Type: application/json
+
+{
+    "interviewStepId": 2
+}
+```
+
+**Response:**
+```json
+{
+    "data": {
+        "applicationId": 1,
+        "candidateId": 1,
+        "candidateName": "John Doe",
+        "previousInterviewStep": {
+            "id": 1,
+            "name": "Initial Screening"
+        },
+        "currentInterviewStep": {
+            "id": 2,
+            "name": "Technical Interview"
+        },
+        "updatedAt": "2024-11-19T18:00:00.000Z"
+    }
+}
+```
+
+### Positions
+
+#### Get candidates in process for a position (Kanban)
+```
+GET http://localhost:3010/positions/:id/candidates
+```
+
+**Response:**
+```json
+{
+    "data": {
+        "positionId": 1,
+        "positionTitle": "Senior Software Engineer",
+        "candidates": [
+            {
+                "candidateId": 1,
+                "fullName": "John Doe",
+                "currentInterviewStep": 2,
+                "currentInterviewStepName": "Technical Interview",
+                "averageScore": 8.5,
+                "applicationId": 1,
+                "applicationDate": "2024-11-19T10:00:00.000Z"
+            }
+        ],
+        "total": 1
+    }
+}
+```
+
+**Notes:**
+- `averageScore` will be `null` if the candidate has no interviews with scores
+- Candidates are ordered by application date (most recent first)
 
 --------------------------------------------
 
@@ -282,8 +357,15 @@ ts-node seed.ts
 
 Una vez has dado todos los pasos, deberías poder guardar nuevos candidatos, tanto via web, como via API, verlos en la base de datos y obtenerlos mediante GET por id.
 
+## API Endpoints
+
+### Candidatos
+
+#### Crear un candidato
 ```
 POST http://localhost:3010/candidates
+Content-Type: application/json
+
 {
     "firstName": "Albert",
     "lastName": "Saelices",
@@ -313,4 +395,72 @@ POST http://localhost:3010/candidates
     }
 }
 ```
+
+#### Obtener un candidato por ID
+```
+GET http://localhost:3010/candidates/:id
+```
+
+#### Actualizar etapa del candidato (Kanban)
+```
+PUT http://localhost:3010/candidates/:id/stage
+Content-Type: application/json
+
+{
+    "interviewStepId": 2
+}
+```
+
+**Respuesta:**
+```json
+{
+    "data": {
+        "applicationId": 1,
+        "candidateId": 1,
+        "candidateName": "John Doe",
+        "previousInterviewStep": {
+            "id": 1,
+            "name": "Initial Screening"
+        },
+        "currentInterviewStep": {
+            "id": 2,
+            "name": "Technical Interview"
+        },
+        "updatedAt": "2024-11-19T18:00:00.000Z"
+    }
+}
+```
+
+### Posiciones
+
+#### Obtener candidatos en proceso de una posición (Kanban)
+```
+GET http://localhost:3010/positions/:id/candidates
+```
+
+**Respuesta:**
+```json
+{
+    "data": {
+        "positionId": 1,
+        "positionTitle": "Senior Software Engineer",
+        "candidates": [
+            {
+                "candidateId": 1,
+                "fullName": "John Doe",
+                "currentInterviewStep": 2,
+                "currentInterviewStepName": "Technical Interview",
+                "averageScore": 8.5,
+                "applicationId": 1,
+                "applicationDate": "2024-11-19T10:00:00.000Z"
+            }
+        ],
+        "total": 1
+    }
+}
+```
+
+**Notas:**
+- `averageScore` será `null` si el candidato no tiene entrevistas con score
+- Los candidatos se ordenan por fecha de aplicación (más recientes primero)
 
